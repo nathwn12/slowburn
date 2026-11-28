@@ -40,6 +40,8 @@ src/components/__tests__/__screenshots__/
 # Tool caches
 .serena/
 
-# Deferred partial capture: hero screenshot draft, not ready to publish
-docs/screenshots/
+# Deferred partial capture: hero screenshot drafts, not ready to publish
+docs/screenshots/*
+# Exception: the README hero is a tracked documentation asset
+!docs/screenshots/hero-full.png
 .vitest/
