@@ -440,7 +440,10 @@ async fn a_vanished_file_keeps_its_previous_mtime() {
     db.insert_tracks(vec![vanished]).await.unwrap();
 
     let missing_dir = std::env::temp_dir().join("slowburn_no_such_dir_vanished");
-    let refreshed = db.backfill_tracks_metadata(vec![missing_dir]).await.unwrap();
+    let refreshed = db
+        .backfill_tracks_metadata(vec![missing_dir])
+        .await
+        .unwrap();
     assert_eq!(refreshed, 0, "nothing to scan, nothing refreshed");
 
     let after = db.get_track("1").await.unwrap().unwrap();
@@ -828,7 +831,8 @@ async fn create_playlist_with_non_utf8_path_does_not_panic() {
 async fn test_reconcile_prunes_missing_files_and_their_loops() {
     let mut db = get_test_db().await;
 
-    let dir = std::env::temp_dir().join(format!("slowburn_reconcile_test_{}", uuid::Uuid::new_v4()));
+    let dir =
+        std::env::temp_dir().join(format!("slowburn_reconcile_test_{}", uuid::Uuid::new_v4()));
     std::fs::create_dir_all(&dir).unwrap();
 
     let kept_path = dir.join("kept.wav");
@@ -850,8 +854,12 @@ async fn test_reconcile_prunes_missing_files_and_their_loops() {
         ..sample_track_2()
     };
     db.insert_tracks(vec![kept, gone]).await.unwrap();
-    db.set_ab_loop(&kept_id, Some(1.0), Some(2.0)).await.unwrap();
-    db.set_ab_loop(&gone_id, Some(3.0), Some(4.0)).await.unwrap();
+    db.set_ab_loop(&kept_id, Some(1.0), Some(2.0))
+        .await
+        .unwrap();
+    db.set_ab_loop(&gone_id, Some(3.0), Some(4.0))
+        .await
+        .unwrap();
 
     // The file moves away: its row is stale from here on.
     std::fs::remove_file(&gone_path).unwrap();
@@ -903,7 +911,10 @@ async fn test_reconcile_keeps_rows_of_a_missing_root() {
     };
     db.insert_tracks(vec![orphan]).await.unwrap();
 
-    let removed = db.remove_missing_files(&[missing_dir.clone()]).await.unwrap();
+    let removed = db
+        .remove_missing_files(&[missing_dir.clone()])
+        .await
+        .unwrap();
     assert_eq!(
         removed, 0,
         "an unprobeable root keeps its rows: expected 0 removals, got {}",
@@ -920,7 +931,8 @@ async fn test_reconcile_keeps_rows_of_a_missing_root() {
 async fn test_reconcile_never_prunes_from_a_file_import() {
     let mut db = get_test_db().await;
 
-    let dir = std::env::temp_dir().join(format!("slowburn_reconcile_file_{}", uuid::Uuid::new_v4()));
+    let dir =
+        std::env::temp_dir().join(format!("slowburn_reconcile_file_{}", uuid::Uuid::new_v4()));
     std::fs::create_dir_all(&dir).unwrap();
 
     let file_path = dir.join("dropped.wav");

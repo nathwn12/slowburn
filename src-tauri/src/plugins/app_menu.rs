@@ -85,7 +85,9 @@ pub async fn show_window<R: Runtime>(window: tauri::Window<R>) -> AnyResult<()> 
 /// Any failure yields `Ok(None)` so the caller falls back to icon-less
 /// metadata instead of panicking: an `Err` resource dir propagates through
 /// `?` and a missing/unreadable icon file maps to `None` via `.ok()`.
-fn try_load_menu_icon(resource_dir: tauri::Result<PathBuf>) -> tauri::Result<Option<Image<'static>>> {
+fn try_load_menu_icon(
+    resource_dir: tauri::Result<PathBuf>,
+) -> tauri::Result<Option<Image<'static>>> {
     let dir = resource_dir?;
     Ok(Image::from_path(dir.join("icons").join("icon.png")).ok())
 }
@@ -119,11 +121,10 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
             let about_metadata =
                 build_about_metadata(version, vec![package_info.authors.to_string()], icon);
 
-            let file_menu: tauri::menu::Submenu<R> =
-                SubmenuBuilder::new(app_handle, "File")
-                    .quit()
-                    .build()
-                    .unwrap();
+            let file_menu: tauri::menu::Submenu<R> = SubmenuBuilder::new(app_handle, "File")
+                .quit()
+                .build()
+                .unwrap();
 
             let playback_menu: tauri::menu::Submenu<R> =
                 SubmenuBuilder::new(app_handle, "Playback")
@@ -228,16 +229,15 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
                 .build()
                 .unwrap();
 
-            let tools_menu: tauri::menu::Submenu<R> =
-                SubmenuBuilder::new(app_handle, "Tools")
-                    .item(
-                        &MenuItemBuilder::new("Settings")
-                            .id(MenuId::new("open_settings"))
-                            .build(app_handle)
-                            .unwrap(),
-                    )
-                    .build()
-                    .unwrap();
+            let tools_menu: tauri::menu::Submenu<R> = SubmenuBuilder::new(app_handle, "Tools")
+                .item(
+                    &MenuItemBuilder::new("Settings")
+                        .id(MenuId::new("open_settings"))
+                        .build(app_handle)
+                        .unwrap(),
+                )
+                .build()
+                .unwrap();
 
             let help_menu_builder = {
                 let builder = SubmenuBuilder::new(app_handle, "Help");
@@ -255,9 +255,7 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
                 .build()
                 .unwrap();
 
-            let menu_builder = {
-                MenuBuilder::new(app_handle)
-            };
+            let menu_builder = { MenuBuilder::new(app_handle) };
 
             // No native window menu is attached: a
             // native menu occupies the window's non-client area, which
@@ -350,7 +348,8 @@ mod tests {
             try_load_menu_icon(Err(tauri::Error::AssetNotFound("missing".into()))).unwrap_or(None);
         assert!(icon.is_none());
 
-        let metadata = build_about_metadata(Some("0.0.0".to_string()), vec!["test".to_string()], icon);
+        let metadata =
+            build_about_metadata(Some("0.0.0".to_string()), vec!["test".to_string()], icon);
         assert!(metadata.icon.is_none());
         assert_eq!(metadata.version.as_deref(), Some("0.0.0"));
     }
@@ -359,10 +358,8 @@ mod tests {
     fn missing_icon_file_falls_back_to_icon_less() {
         // An existing resource dir without the bundled icon also yields
         // `Ok(None)` instead of panicking.
-        let icon = try_load_menu_icon(Ok(PathBuf::from(
-            "definitely-missing-slowburn-test-dir",
-        )))
-        .unwrap();
+        let icon =
+            try_load_menu_icon(Ok(PathBuf::from("definitely-missing-slowburn-test-dir"))).unwrap();
         assert!(icon.is_none());
     }
 }

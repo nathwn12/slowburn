@@ -93,14 +93,8 @@ mod tests {
         // `src/lib/cover.ts` uses the string verbatim as `img.src` whenever
         // it starts with `data:`, so the label must be a full MIME type.
         assert_eq!(cover_mime_label(Some(&MimeType::Png)), Some("image/png"));
-        assert_eq!(
-            cover_mime_label(Some(&MimeType::Jpeg)),
-            Some("image/jpeg")
-        );
-        assert_eq!(
-            cover_mime_label(Some(&MimeType::Tiff)),
-            Some("image/tiff")
-        );
+        assert_eq!(cover_mime_label(Some(&MimeType::Jpeg)), Some("image/jpeg"));
+        assert_eq!(cover_mime_label(Some(&MimeType::Tiff)), Some("image/tiff"));
         assert_eq!(cover_mime_label(Some(&MimeType::Bmp)), Some("image/bmp"));
         assert_eq!(cover_mime_label(Some(&MimeType::Gif)), Some("image/gif"));
         assert_eq!(cover_mime_label(None), None);

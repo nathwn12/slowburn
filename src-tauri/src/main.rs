@@ -304,8 +304,7 @@ fn main() {
             // with no native restore, `set_size` bypassing the constraint,
             // and the delayed frameless style rewrite below dropping it -
             // hence the native re-asserts after build.
-            let ((boot_w, boot_h), (floor_w, floor_h)) =
-                boot_geometry_for_ui_mode(&conf.ui_mode);
+            let ((boot_w, boot_h), (floor_w, floor_h)) = boot_geometry_for_ui_mode(&conf.ui_mode);
 
             // We intentionally create the window ourselves to set the window theme to the right value
             let window_builder =
@@ -348,9 +347,8 @@ fn main() {
                 // previous Mini session may have lowered the live floor via
                 // `setMinSize` - this call is the single native source of
                 // truth for the floor at boot.
-                let _ = window.set_min_size(Some(Size::Logical(
-                    LogicalSize::new(floor_w, floor_h),
-                )));
+                let _ =
+                    window.set_min_size(Some(Size::Logical(LogicalSize::new(floor_w, floor_h))));
                 // Bounded one-shot re-assert for windows shown by any other
                 // path (single-instance focus, etc.): tao applies styles
                 // during its creation pass, after the early `decorations`
@@ -366,9 +364,8 @@ fn main() {
                     // with it. Boot-only values: later Mini/Full transitions
                     // are owned by the frontend (`src/lib/mini-window.ts`)
                     // and always run after this one-shot fires.
-                    let _ = frameless.set_min_size(Some(Size::Logical(
-                        LogicalSize::new(floor_w, floor_h),
-                    )));
+                    let _ = frameless
+                        .set_min_size(Some(Size::Logical(LogicalSize::new(floor_w, floor_h))));
                 });
             }
 
@@ -458,11 +455,7 @@ mod window_floor_tests {
             height: 600.0,
         };
         let monitors = single_monitor();
-        assert!(!is_usable_window_placement(
-            saved,
-            &monitors,
-            full_floor()
-        ));
+        assert!(!is_usable_window_placement(saved, &monitors, full_floor()));
     }
 
     /// The Windows minimized sentinel is never a real placement.
@@ -475,11 +468,7 @@ mod window_floor_tests {
             height: 600.0,
         };
         let monitors = single_monitor();
-        assert!(!is_usable_window_placement(
-            saved,
-            &monitors,
-            full_floor()
-        ));
+        assert!(!is_usable_window_placement(saved, &monitors, full_floor()));
     }
 
     /// Non-finite sizes are rejected even at an on-screen position.
@@ -515,11 +504,7 @@ mod window_floor_tests {
                 width,
                 height: 600.0,
             };
-            assert!(!is_usable_window_placement(
-                saved,
-                &monitors,
-                full_floor()
-            ));
+            assert!(!is_usable_window_placement(saved, &monitors, full_floor()));
         }
     }
 
@@ -533,11 +518,7 @@ mod window_floor_tests {
             height: 300.0,
         };
         let monitors = single_monitor();
-        assert!(!is_usable_window_placement(
-            saved,
-            &monitors,
-            full_floor()
-        ));
+        assert!(!is_usable_window_placement(saved, &monitors, full_floor()));
     }
 
     /// A rectangle only partially on a monitor is kept unchanged: the visible
@@ -593,10 +574,6 @@ mod window_floor_tests {
             height: 600.0,
         };
         let monitors: Vec<MonitorRect> = vec![];
-        assert!(!is_usable_window_placement(
-            saved,
-            &monitors,
-            full_floor()
-        ));
+        assert!(!is_usable_window_placement(saved, &monitors, full_floor()));
     }
 }
