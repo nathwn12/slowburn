@@ -5,7 +5,7 @@ use home_config::HomeConfig;
 use crate::plugins::config::Config;
 use crate::{
     libs::error::{AnyResult, MuseeksError},
-    plugins::config::{get_storage_dir, ConfigManager},
+    plugins::config::{ConfigManager, get_storage_dir},
 };
 
 pub fn init() -> AnyResult<ConfigManager> {

@@ -269,8 +269,7 @@ async fn scan_library<R: Runtime>(
     // Start scanning the content of the playlists and adding them to the DB
     for playlist_path in playlist_paths {
         let res = {
-            let (track_paths, track_ids, playlist_name) =
-                load_playlist_contents(&playlist_path)?;
+            let (track_paths, track_ids, playlist_name) = load_playlist_contents(&playlist_path)?;
 
             let tracks = db.get_tracks(&track_ids).await?;
 
@@ -482,8 +481,7 @@ async fn export_playlist<R: Runtime>(
             // aborts without leaving a truncated playlist behind.
             let mut playlist = Vec::with_capacity(tracks.len());
             for track in &tracks {
-                let Some(entry) = relative_playlist_entry(&track.path, playlist_dir_path)
-                else {
+                let Some(entry) = relative_playlist_entry(&track.path, playlist_dir_path) else {
                     return;
                 };
                 playlist.push(entry);
@@ -619,11 +617,11 @@ mod tests {
     use super::*;
 
     #[test]
-    fn unreadable_playlist_is_a_counted_failure_not_a_panic() {        // A moved/deleted `.m3u` must surface as `Err` so the scan loop's
+    fn unreadable_playlist_is_a_counted_failure_not_a_panic() {
+        // A moved/deleted `.m3u` must surface as `Err` so the scan loop's
         // `Err` arm increments `playlist_failures` instead of panicking the
         // whole library scan.
-        let missing =
-            PathBuf::from("/definitely/not/here/slowburn_test_missing_playlist.m3u");
+        let missing = PathBuf::from("/definitely/not/here/slowburn_test_missing_playlist.m3u");
         let res = load_playlist_contents(&missing);
 
         let mut failures = 0;
@@ -646,12 +644,9 @@ mod tests {
         // a `Some(..)` garbage path rather than `None`, so the `None` arm is
         // exercised here with a relative track path, which `diff_paths`
         // documents as `None` against an absolute base.
-        let res =
-            relative_playlist_entry("relative\\a.mp3", Path::new("C:\\playlists"));
+        let res = relative_playlist_entry("relative\\a.mp3", Path::new("C:\\playlists"));
         assert!(res.is_none());
         // Same-drive absolute targets still relativize.
-        assert!(
-            relative_playlist_entry("C:\\music\\a.mp3", Path::new("C:\\music")).is_some()
-        );
+        assert!(relative_playlist_entry("C:\\music\\a.mp3", Path::new("C:\\music")).is_some());
     }
 }

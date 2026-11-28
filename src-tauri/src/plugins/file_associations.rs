@@ -17,7 +17,7 @@ use tauri_plugin_dialog::{DialogExt, MessageDialogKind};
 
 use crate::libs::error::AnyResult;
 use crate::libs::events::IPCEvent;
-use crate::libs::track::{get_tracks_from_paths, Track};
+use crate::libs::track::{Track, get_tracks_from_paths};
 
 pub fn init<R: Runtime>() -> TauriPlugin<R> {
     // This happens only at startup, so this does not support opening files
