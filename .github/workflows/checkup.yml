@@ -2,6 +2,8 @@ name: checkup
 
 on:
   pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -10,3 +12,5 @@ permissions:
 jobs:
   checkup:
     uses: nathwn12/nstack-fleet/.github/workflows/checkup.yml@main
+    with:
+      strict: true
