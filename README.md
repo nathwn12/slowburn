@@ -19,7 +19,9 @@ Slowburn plays your local library at reduced speed with reverb, tempo and pitch 
 
 ## Install
 
-No installer is published yet. Build it on Windows:
+Download [Slowburn_0.23.7_x64-setup.exe](https://github.com/nathwn12/slowburn/releases/download/0.23.7/Slowburn_0.23.7_x64-setup.exe) from the [0.23.7 release](https://github.com/nathwn12/slowburn/releases/tag/0.23.7) and run the NSIS installer on Windows 10/11 64-bit.
+
+To build from source instead:
 
 ```powershell
 git clone https://github.com/nathwn12/slowburn.git
@@ -28,7 +30,7 @@ bun install --frozen-lockfile
 bun run tauri build
 ```
 
-Then run the NSIS installer from `src-tauri\target\release\bundle\nsis\`.
+The installer is written to `src-tauri\target\release\bundle\nsis\`.
 
 ## Use it
 
@@ -99,7 +101,7 @@ slowburn/
 
 ## Status
 
-**Experimental** - pre-release; interfaces may change.
+**Experimental** - interfaces may change. The current published release is [0.23.7](https://github.com/nathwn12/slowburn/releases/tag/0.23.7).
 
 ## Links
 
