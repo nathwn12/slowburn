@@ -141,6 +141,8 @@ export default defineConfig({
       '**/src-tauri/gen/**/*',
       '**/.playwright-mcp/**',
       '**/docs/**',
+      // Vendored canonical checker: kept byte-identical to ~/.config/opencode/docs-check.mjs.
+      'scripts/docs-check.mjs',
     ],
   },
   lint: {
